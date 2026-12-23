@@ -9,10 +9,6 @@ function Header() {
 
     return (
         <div>
-            {/* <h1>
-                ✨ Welcome to Our Store  ✨
-            </h1> */}
-
             <div className='header'>
                 <div>
                     <img height='59hv' src="https://cdn.cartpe.in/images/store_logo_sm/69906fd20664a.jpeg" alt="logo" />
