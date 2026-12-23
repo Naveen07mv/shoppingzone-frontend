@@ -1,0 +1,6 @@
+.addproduct {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto;
+    gap: 50px;
+    padding: 50px;
+}
