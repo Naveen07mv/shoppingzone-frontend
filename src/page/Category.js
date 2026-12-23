@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 
 function Category() {
 
-    const navigate = useNavigate()
+    const navigate = useNavigate() 
 
     const categories = [
         { name: "Wallet", image: "https://cdn.cartpe.in/images/category_image_sm/6a2bd28384d08.png" },

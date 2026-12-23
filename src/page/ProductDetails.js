@@ -9,7 +9,7 @@ function ProductDetails() {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        axios.get("https://shoppingzone-backend-wyy8.onrender.com/showproduct")
+        axios.get("https://shoppingzone-backend-1.onrender.coma/showproduct")
             .then((res) => {
                 const selected = res.data.find(
                     (item) => item._id === id
