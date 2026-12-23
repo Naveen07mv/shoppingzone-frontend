@@ -24,7 +24,7 @@ function AddProduct() {
     }
     console.log(product);
     const handlesubmit=()=>{
-        axios.post('http://localhost:5000/add',product)
+        axios.post('https://shoppingzone-backend-wyy8.onrender.com/add',product)
          .then((res)=>{
         console.log(res.data)
         alert("Product Added Successfully")
