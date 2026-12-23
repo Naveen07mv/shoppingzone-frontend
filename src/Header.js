@@ -15,8 +15,8 @@ function Header() {
                 </div>
                 <div className='header-items'>
                     <Link to='/'>Home</Link>
-                    <Link to='/shop'>shop</Link>
-                    <Link to='/category'>category</Link>
+                    <Link to='/shop'>Shop</Link>
+                    <Link to='/category'>Category</Link>
                 </div>
                 <div className='header-icons'>
                     <FiSearch onClick={() => navigate('/shop')} />
