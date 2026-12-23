@@ -10,7 +10,7 @@ function Header() {
     return (
         <div>
             <h1>
-                ✨ Welcome to Our Store   |    Explore New Collections | Shop Your Favorites | Free Shopping Experience | Best Deals Just for You ✨
+                ✨ Welcome to Our Store  ✨
             </h1>
 
             <div className='header'>
