@@ -23,17 +23,3 @@ a{
     text-decoration: none;
 } 
 
-.marquee {
-    white-space: nowrap;
-    overflow: hidden;
-    animation: moveText 10s linear infinite;
-}
-
-@keyframes moveText {
-    from {
-        transform: translateX(100%);
-    }
-    to {
-        transform: translateX(-100%);
-    }
-}

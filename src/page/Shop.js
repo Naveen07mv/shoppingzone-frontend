@@ -13,7 +13,6 @@ import { useNavigate } from 'react-router-dom'
 // import { FiSearch, FiHeart, FiUser, FiPlus } from 'react-icons/fi'
 function Shop() {
   const [products, setProducts] = useState([])
-  // const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchText, setSearchText] = useState("")
   const { category } = useParams()
@@ -47,7 +46,6 @@ function Shop() {
         setProducts(res.data)
       })
       .catch((err) => console.log(err))
-      // .finally(() => setLoading(false))
   }, [category])
 
 
