@@ -9,9 +9,10 @@ function Header() {
 
     return (
         <div>
-            {/* eslint-disable-next-line jsx-a11y/no-distracting-elements */}
-            <marquee>✨ Welcome to Our Store   |    Explore New Collections | Shop Your Favorites | Free Shopping Experience | Best Deals Just for You ✨</marquee>
-            
+            <div className="marquee">
+                ✨ Welcome to Our Store   |    Explore New Collections | Shop Your Favorites | Free Shopping Experience | Best Deals Just for You ✨
+            </div>
+
             <div className='header'>
                 <div>
                     <img height='59hv' src="https://cdn.cartpe.in/images/store_logo_sm/69906fd20664a.jpeg" alt="logo" />
