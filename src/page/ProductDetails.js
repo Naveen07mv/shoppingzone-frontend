@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useParams } from 'react-router-dom'
-
+import { useNavigate } from 'react-router-dom'
 function ProductDetails() {
-
+    const navigate = useNavigate()
     const { id } = useParams()
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -65,7 +65,7 @@ function ProductDetails() {
 
                 <p>Stock: {product.Stock}</p>
 
-                <button style={{
+                <button onClick={() => navigate("/ordersuccess")}  style={{
                     background: "black",
                     color: "white",
                     padding: "15px 40px",

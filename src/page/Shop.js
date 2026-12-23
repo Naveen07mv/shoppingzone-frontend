@@ -19,18 +19,28 @@ function Shop() {
   const { category } = useParams()
   const navigate = useNavigate()
 
-const [cart, setCart] = useState(
+  const [cart, setCart] = useState(
     JSON.parse(localStorage.getItem("cart")) || []
-)
+  )
 
-const addToCart = (item) => {
+  const addToCart = (item) => {
     let newCart = [...cart]
-    item.quantity = 1
-    newCart.push(item)
+    let found = false
+
+    for (let i = 0; i < newCart.length; i++) {
+      if (newCart[i]._id === item._id) {
+        newCart[i].quantity = newCart[i].quantity + 1
+        found = true
+      }
+    }
+
+    if (found === false) {
+      newCart.push({ ...item, quantity: 1 })
+    }
+
     setCart(newCart)
     localStorage.setItem("cart", JSON.stringify(newCart))
-}
-
+  }
   useEffect(() => {
     axios.get("http://localhost:5000/showproduct")
       .then((res) => {
@@ -126,20 +136,20 @@ const addToCart = (item) => {
               ₹{item.Price}
             </span><br />
             <Button onClick={() => navigate(`/product/${item._id}`)} key={item} style={{ background: "#000000", marginBottom: "20px" }} variant="contained">🛒Buy Now</Button>
-            
-          <Button
-            onClick={() => addToCart(item)}
-            style={{
 
-              marginLeft:"10px",
-              background: "black",
-              marginBottom: "20px"
-            }}
-            variant="contained"
-          >
-            <ShoppingCartIcon style={{ marginRight: "8px" }} />
-            Add to Cart
-          </Button>
+            <Button
+              onClick={() => addToCart(item)}
+              style={{
+
+                marginLeft: "10px",
+                background: "black",
+                marginBottom: "20px"
+              }}
+              variant="contained"
+            >
+              <ShoppingCartIcon style={{ marginRight: "8px" }} />
+              Add to Cart
+            </Button>
           </div>
         ))}
 

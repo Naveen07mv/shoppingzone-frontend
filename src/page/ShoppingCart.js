@@ -1,29 +1,28 @@
-
 import React, { useState } from 'react'
 import Button from '@mui/material/Button'
-
+import { useNavigate } from 'react-router-dom'
 function ShoppingCart() {
-
+    const navigate = useNavigate()
     const [cart, setCart] = useState(
-    JSON.parse(localStorage.getItem("cart")) || []
-)
+        JSON.parse(localStorage.getItem("cart")) || []
+    )
 
     const removeCart = (id) => {
-    let newCart = []
+        let newCart = []
 
-    for(let i = 0; i < cart.length; i++) {
-        if(cart[i]._id !== id) {
-            newCart.push(cart[i])
+        for (let i = 0; i < cart.length; i++) {
+            if (cart[i]._id !== id) {
+                newCart.push(cart[i])
+            }
         }
-    }
 
-    setCart(newCart)
-    localStorage.setItem("cart", JSON.stringify(newCart))
-}
+        setCart(newCart)
+        localStorage.setItem("cart", JSON.stringify(newCart))
+    }
 
     let totalPrice = 0
 
-    for(let i = 0; i < cart.length; i++) {
+    for (let i = 0; i < cart.length; i++) {
 
         totalPrice = totalPrice + Number(cart[i].DiscountedPrice) * cart[i].quantity
 
@@ -31,7 +30,7 @@ function ShoppingCart() {
 
     return (
 
-        <div style={{padding:"30px"}}>
+        <div style={{ padding: "30px" }}>
 
             <center>
 
@@ -42,9 +41,9 @@ function ShoppingCart() {
             </center>
 
             <div style={{
-                display:"grid",
-                gridTemplateColumns:"repeat(4,1fr)",
-                gap:"20px"
+                display: "grid",
+                gridTemplateColumns: "repeat(4,1fr)",
+                gap: "20px"
             }}>
 
                 {cart.map((item) => (
@@ -52,10 +51,10 @@ function ShoppingCart() {
                     <div
                         key={item._id}
                         style={{
-                            border:"1px solid lightgray",
-                            padding:"15px",
-                            borderRadius:"10px",
-                            textAlign:"center"
+                            border: "1px solid lightgray",
+                            padding: "15px",
+                            borderRadius: "10px",
+                            textAlign: "center"
                         }}
                     >
 
@@ -65,8 +64,8 @@ function ShoppingCart() {
                             width="200"
                             height="200"
                             style={{
-                                objectFit:"cover",
-                                borderRadius:"10px"
+                                objectFit: "cover",
+                                borderRadius: "10px"
                             }}
                         />
 
@@ -75,7 +74,13 @@ function ShoppingCart() {
                         <h3>₹{item.DiscountedPrice}</h3>
 
                         <p>Quantity: {item.quantity}</p>
-
+                        <Button
+                            style={{ background: "#000000", marginBottom: "0px" }}
+                            variant="contained"
+                            onClick={() => navigate(`/product/${item._id}`)} key={item}
+                        >
+                            🛒Buy Now
+                        </Button>
                         <Button
                             variant="contained"
                             color="error"

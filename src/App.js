@@ -8,6 +8,7 @@ import ProductDetails from './page/ProductDetails'
 import ShoppingCart from './page/ShoppingCart'
 import Footer from './Footer';
 import Login from './Login';
+import OrderSuccess from './page/OrderSuccess';
 function App() {
   return (
     <div >
@@ -22,6 +23,7 @@ function App() {
         <Route path='/shoppingcart' element={<ShoppingCart />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/ordersuccess" element={<OrderSuccess />} />
       </Routes>
       <Footer/>
     </div>
