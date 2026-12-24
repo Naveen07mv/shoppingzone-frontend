@@ -24,7 +24,8 @@ function AddProduct() {
     }
     console.log(product);
     const handlesubmit=()=>{
-        axios.post('https://shoppingzone-backend-1.onrender.coma/add',product)
+        axios.post('https://shoppingzone-backend-1.onrender.com/add',product)
+
          .then((res)=>{
         console.log(res.data)
         alert("Product Added Successfully")

@@ -41,7 +41,8 @@ function Shop() {
     localStorage.setItem("cart", JSON.stringify(newCart))
   }
   useEffect(() => {
-    axios.get("https://shoppingzone-backend-1.onrender.coma/showproduct")
+    axios.get("https://shoppingzone-backend-1.onrender.com/showproduct")
+
       .then((res) => {
         setProducts(res.data)
       })
